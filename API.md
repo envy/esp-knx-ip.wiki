@@ -10,7 +10,7 @@ Registers a callback function `cb` with name `name` to the system. Callback func
 
 **Arguments**:
 * `name` The name of the callback. Will be shown in the web UI.
-* `cb` Pointer to the callback function. It should have a signature of `void (*)(message_t const &msg, void *arg)`.
+* `cb` Pointer to the callback function. See [callback_fptr_t](Types#callback_fptr_t).
 * `arg` Optional. Is passed to the callback function as the second argument.
 * `cond` Optional. See [enable_condition_t](Types#enable_condition_t).
 
