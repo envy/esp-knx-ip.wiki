@@ -25,7 +25,7 @@ Some functions have an optional argument of type `enable_condition_t`, normally 
 This argument can point to a function with signature `bool (*)()` to control if
 * the callback shall be enabled.
 * the config option shall be enabled.
-* the feedback value shell be shown.
+* the feedback value shall be shown.
 
 Essentially, everytime the web UI is rendered, the library checks if a enable condition function has been set and, if true, calls the function.
 If the function returns `true`, the callback/config option/feedback is shown. If it returns `false`, it is hidden.
@@ -44,7 +44,8 @@ typedef struct __option_entry
 It is possible to register a config option of type `option` that presents the user a set of predefined option values to choose from instead of the free text fields presented normally.
 `config_register_options` expects a pointer to an array of type `options_entry_t` that describes the available options.
 All items have a name and a integer representation.
-Please notice, how the function does not need to know the length of the array. It expects the last item in the array to have `name` pointing to `nullptr` (or `NULL` or `0`);
+Please notice, how the function does not need to know the length of the array. It expects the last item in the array to have `name` pointing to `nullptr` (or `NULL` or `0`).
+
 An example:
 
 ```c++
