@@ -102,3 +102,6 @@ feedback_id_t feedback_register_float(String name, float *value, uint8_t precisi
 * `value` A pointer to the value. This pointer is dereferenced and read out when the web UI is rendered and the value is shown.
 * `cond` See [option_entry_t](Types#option_entry_t)
 * `precision` Only for `feedback_register_float`. Optional. Sets how many decimal points are shown, default are two.
+
+**Returns**:
+On failure `-1`. On success, a `feedback_id_t` unique to the feedback, numeric value `>= 0`. Currently not consumed by other functions but reserved for later use. Can fail, if no space is left to add more feedbacks, see [header config](Configuration#Header).
