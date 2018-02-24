@@ -95,6 +95,8 @@ Support types are:
 ```c++
 feedback_id_t feedback_register_int(String name, int32_t *value, enable_condition_t cond = nullptr);
 feedback_id_t feedback_register_float(String name, float *value, uint8_t precision = 2, enable_condition_t cond = nullptr);
+feedback_id_t feedback_register_bool(String name, bool *value, enable_condition_t cond = nullptr);
+feedback_id_t feedback_register_action(String name, feedback_action_fptr_t value, void *arg = nullptr, enable_condition_t = nullptr);
 ```
 
 **Arguments**:
@@ -102,6 +104,7 @@ feedback_id_t feedback_register_float(String name, float *value, uint8_t precisi
 * `value` A pointer to the value. This pointer is dereferenced and read out when the web UI is rendered and the value is shown.
 * `cond` See [option_entry_t](Types#option_entry_t)
 * `precision` Only for `feedback_register_float`. Optional. Sets how many decimal points are shown, default are two.
+* `arg` Only for `feedback_register_action`. Optional. This pointer is passed to the registered action function. See [feedback_action_fptr_t](Types#feedback_action_fptr_t)
 
 **Returns**:
 On failure `-1`. On success, a `feedback_id_t` unique to the feedback, numeric value `>= 0`. Currently not consumed by other functions but reserved for later use. Can fail, if no space is left to add more feedbacks, see [header config](Configuration#Header).
