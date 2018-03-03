@@ -72,7 +72,7 @@ typedef struct __option_entry
 ```
 
 It is possible to register a config option of type `option` that presents the user a set of predefined option values to choose from instead of the free text fields presented normally.
-`config_register_options` expects a pointer to an array of type `options_entry_t` that describes the available options.
+`config_register_options` expects a pointer to an array of type `option_entry_t` that describes the available options.
 All items have a name and a integer representation.
 Please notice, how the function does not need to know the length of the array. It expects the last item in the array to have `name` pointing to `nullptr` (or `NULL` or `0`).
 
