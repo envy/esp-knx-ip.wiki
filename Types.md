@@ -6,7 +6,7 @@ typedef void (*callback_fptr_t)(message_t const &msg, void *arg);
 ```
 
 This type spedifies the signature of callback functions. A callback function shall return `void` and take two arguments:
-* `message_t const &msg` A reference to a [message_t](Types#message_t).
+* `message_t const &msg` A reference to a [`message_t`](Types#message_t).
 * `void *arg` If during registration with `register_callback` the optional `arg` parameter was set, then this value will be passed into the function.
 
 ## `message_t`
@@ -23,7 +23,7 @@ typedef struct __message
 A struct representing a received KNX telegram. A reference to an instance of this type is passed to callbacks.
 
 Members:
-* `ct` The command type of the message, see [knx_command_type_t](Types#knx_command_type_t).
+* `ct` The command type of the message, see [`knx_command_type_t`](Types#knx_command_type_t).
 * `received_on` The group address this message was received on.
 * `data_len` The length of the `data` array.
 * `data` A `uint8_t` array containing the message payload.
