@@ -3,18 +3,42 @@
 ## Callback functions
 
 ```c++
-callback_id_t register_callback(String name, callback_fptr_t cb, void *arg = nullptr, enable_condition_t cond = nullptr)
+callback_id_t callback_register(String name, callback_fptr_t cb, void *arg = nullptr, enable_condition_t cond = nullptr)
 ```
 
-Registers a callback function `cb` with name `name` to the system. Callback functions can be mapped to GAs with the web UI.
+Registers a callback function `cb` with name `name` to the system. Callback functions can be mapped to GAs with the web UI or via `callback_assign`.
 
 **Arguments**:
 * `name` The name of the callback. Will be shown in the web UI.
-* `cb` Pointer to the callback function. See [callback_fptr_t](Types#callback_fptr_t).
+* `cb` Pointer to the callback function. See [`callback_fptr_t`](Types#callback_fptr_t).
 * `arg` Optional. Is passed to the callback function as the second argument.
-* `cond` Optional. See [enable_condition_t](Types#enable_condition_t).
+* `cond` Optional. See [`enable_condition_t`](Types#enable_condition_t).
 
-**Returns**: On failure `-1`. On success, a `callback_id_t` unique to the callback, numeric value `>= 0`. Currently not consumed by other functions but reserved for later use. Can fail, if no space is left to add more callbacks, see [header config](Configuration#Header).
+**Returns**: On failure `-1`. On success, a `callback_id_t` unique to the callback, numeric value `>= 0`. Can fail, if no space is left to add more callbacks, see [header config](Configuration#Header).
+
+```c++
+void          callback_assign(callback_id_t id, address_t val);
+```
+
+Assigns a group address to a registered callback function.
+
+**Arguments**:
+* `id` The if of the callback which should be mapped to a group address.
+* `val` The address the callback should be mapped to.
+
+**Returns**: Nothing. Can fail, if `id` is not valid identifier for a registered callback.
+
+## Physical address functions
+
+Normally, the physical address is set in the web UI. However, it can be read and set by code:
+
+```c++
+void          physical_address_set(address_t const &addr);
+address_t     physical_address_get();
+```
+
+Set or get the physical address of the device. See [`address_t`](Types#address_t).
+
 
 ## Configuration functions
 
@@ -43,9 +67,9 @@ config_id_t   config_register_ga(String name, enable_condition_t cond = nullptr)
 **Arguments**:
 * `name` The name of the config option. Will be shown in the web UI.
 * `_default` The default value for this option, used when no user defined value is available.
-* `cond` Optional. See [enable_condition_t](Types#enable_condition_t).
+* `cond` Optional. See [`enable_condition_t`](Types#enable_condition_t).
 * `len` Only for `config_register_string`. The maximum length of the string the user should be able to set. Not the length of the default value although the default value must not exceed the length specified here.
-* `options` Only for `config_register_options`. See [option_entry_t](Types#option_entry_t)
+* `options` Only for `config_register_options`. See [`option_entry_t`](Types#option_entry_t)
 
 **Returns**: On success, all registration functions return a `config_id_t` unique to the config option, numeric value `>= 0`. On failure, `-1` is returned.
 
@@ -91,6 +115,8 @@ Feedback functions are a way to display values on the web UI, e.g., sensor readi
 Support types are:
 * Integer (`int32_t`)
 * Floating-point numbers (`float`)
+* Boolean (`bool`)
+* Action (A button is shown that triggers execution of the given function)
 
 ```c++
 feedback_id_t feedback_register_int(String name, int32_t *value, enable_condition_t cond = nullptr);
@@ -102,9 +128,9 @@ feedback_id_t feedback_register_action(String name, feedback_action_fptr_t value
 **Arguments**:
 * `name` The name of the value. Will be shown in the web UI next to the value.
 * `value` A pointer to the value. This pointer is dereferenced and read out when the web UI is rendered and the value is shown.
-* `cond` See [option_entry_t](Types#option_entry_t)
+* `cond` See [`option_entry_t`](Types#option_entry_t)
 * `precision` Only for `feedback_register_float`. Optional. Sets how many decimal points are shown, default are two.
-* `arg` Only for `feedback_register_action`. Optional. This pointer is passed to the registered action function. See [feedback_action_fptr_t](Types#feedback_action_fptr_t)
+* `arg` Only for `feedback_register_action`. Optional. This pointer is passed to the registered action function. See [`feedback_action_fptr_t`](Types#feedback_action_fptr_t)
 
 **Returns**:
 On failure `-1`. On success, a `feedback_id_t` unique to the feedback, numeric value `>= 0`. Currently not consumed by other functions but reserved for later use. Can fail, if no space is left to add more feedbacks, see [header config](Configuration#Header).
